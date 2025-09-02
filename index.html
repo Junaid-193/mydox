@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Junaid Ali - Resume</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"> 
+
+  <style>
+  {
+  
+  }
+  .timeline {
+  position: absolute;
+  top: 70%;           /* Leaves 20% space above to center 60% height */
+  left: 50%;
+  width: 77px;
+  height: 6400%;
+  background: pink;
+  opacity: 0.7;       /* Slight transparency to blend with background */
+  transform: translateX(60%);
+}
+header img {
+  float: right;
+  height: 110px;  /* Keep original size */
+  margin-top: -55px; /* Moves image up by half of its height */
+
+
+}
+
+    :root{
+      --accent:#80478a;
+      --muted:#7b7b7b;
+      --line:#f0eaf4;
+      --text:#222;
+      --paper-bg:#fff;
+      --left-width:76px;
+      --page-padding:36px;
+    }
+
+    html,body{margin:0;padding:0;background:#f5f4f7;font-family:'Libre Franklin',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;}
+    /* Container */
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:18px auto;
+      padding:var(--page-padding) 48px;
+      background:var(--paper-bg);
+      box-shadow:0 12px 36px rgba(20,18,36,0.08);
+      border-radius:10px;
+      overflow:hidden;
+      position:relative;
+    }
+    
+
+    /* Header */
+    header{
+    
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0;
+      font-family:'Arial',serif;
+      font-size:40px;
+      letter-spacing:1px;
+      color:var(--accent);
+      line-height:1;
+    }
+  
+    .contacts{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      font-size:13px;
+      color:var(--muted);
+      justify-content:center;
+      img:right;
+    }
+
+    /* Layout */
+    .layout{
+      display:grid;
+      grid-template-columns:var(--left-width) 1fr;
+      gap:16px;
+      position:relative;
+      align-items:start;
+      
+    }
+
+    /* Left column with timeline and dots */
+    .leftcol{
+      position:relative;
+      width:var(--left-width);
+      display:block;
+      padding-top:6px;
+      min-height:10px;
+    }
+    .timeline{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:6px;
+      bottom:6px;
+      width:2px;
+      background:linear-gradient(180deg,var(--accent), rgba(128,71,138,0.18) 60%);
+      border-radius:2px;
+      box-shadow:0 1px 0 rgba(255,255,255,0.2) inset;
+    }
+    /* decorative dots aligned to sections (no emoji) */
+    
+    }
+    .timeline-dot.in-view{
+      transform:translateX(-50%) scale(1);
+      background:var(--paper-bg);
+      border-color:var(--accent);
+    }
+
+    /* Content */
+    .content{
+      padding-left:10px;
+      border-left:1px solid transparent;
+    }
+    .section{
+      margin-bottom:22px;
+      opacity:0;
+      transform:translateY(18px);
+      transition:transform 6000ms cubic-bezier(.2,.9,.2,1), opacity 2000ms ease;
+      will-change:transform,opacity;
+    }
+    .section.in-view{ opacity:1; transform:none; }
+
+    .section h2{
+      color:var(--accent);
+      font-size:20px;
+      margin:0 0 10px 0;
+      font-weight:700;
+      padding-bottom:6px;
+      border-bottom:1px solid var(--line);
+    }
+    
+
+    /* Profile */
+    .profile p{ margin:0; font-size:14px; line-height:1.6; color:#333; }
+
+    /* Experience */
+    .job{ margin-bottom:14px; }
+    .job .title{ font-weight:700; color:#111; font-size:15px; }
+    .job .meta{ font-weight:600; color:var(--muted); font-size:13px; margin-top:4px; }
+    .job p{ margin:8px 0 0 0; font-size:13px; color:#333; }
+
+    /* Qualifications */
+    .quals ul{ list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+    .quals li{ margin:0; font-weight:700; color:#222; font-size:14px; }
+    .quals li span{ display:block; font-weight:400; color:var(--muted); font-size:13px; margin-top:2px; }
+
+    /* Skills */
+    .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px; }
+    .skill{ font-size:13px; background:linear-gradient(180deg, rgba(248,246,250,1), #fff); padding:8px 10px; border-radius:8px; box-shadow:0 6px 18px rgba(19,17,34,0.02); }
+    .skill .label{ font-weight:600; color:#111; }
+    .bar{ height:8px; background:var(--line); border-radius:6px; overflow:hidden; margin-top:8px; }
+    .bar > i{ display:block; height:100%; background:linear-gradient(90deg,var(--accent),#b76fb0); width:0; transition: width 900ms cubic-bezier(.2,.9,.2,1); }
+
+    /* Languages */
+    .langs{ display:flex; gap:18px; margin-top:6px; flex-wrap:wrap; }
+    .lang{ min-width:120px; background:linear-gradient(180deg, rgba(255,255,255,1), #fff); padding:8px; border-radius:8px; box-shadow:0 6px 18px rgba(19,17,34,0.02); }
+    .lang strong{ display:block; font-size:14px; }
+    .lang .level{ font-size:12px; color:var(--muted); margin-top:4px; }
+
+    /* Footer small print / responsive tweaks */
+    @media (max-width:980px){
+      .page{ width:calc(100% - 24px); padding:20px; border-radius:8px; }
+      .layout{ grid-template-columns:48px 1fr; gap:12px; }
+      .skills-grid{ grid-template-columns:repeat(2,1fr); }
+      h1{ font-size:30px; }
+    }
+
+    @media print{
+      body{ background:white; }
+      .page{ box-shadow:none; margin:0; padding:24mm; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ transition:none !important; animation:none !important; }
+      .bar > i{ transition:none !important; }
+      .timeline-dot{ transform:none !important; opacity:1 !important; }
+      .section{ opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <header> 
+      <h1>Junaid Ali</h1><spain> <img border="0" data-original-height="450" data-original-width="450" height="110" width="110" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtGo6QcLnYrXPAHbK6hC5Io4F33rocCYGyAEOkJRvN1YOU7CVWmYaopxdocWw5QsHZdRFzNFeEg3-hc-trHu8XtTBqUVT6gByMxoKZzUUBU69bppK1YgFrmZELOITjnwF2dsju62x3-MQowJ0g1dQaIRIIHKlGO1lzagx-TxdUlmIplYh8SaBeV69JgJXo/w110-h110/qr%20code.png"> <spain/>
+      <div class="contacts">
+        <span>• Address: Village &amp; P/O Koper, Tehsil Dargai, District Malakand, KPK</span>
+        <span>• Phone: 03169657403</span>
+        <span>• Email: junaidkoper193@gmail.com </span>
+        <span>• WhatsApp: 03169657403</span>
+      </div><span>
+    <span/>
+    </header>
+
+    <div class="layout">
+      <aside class="leftcol" aria-hidden="true">
+        <div class="timeline"></div>
+        <!-- dots will be injected & positioned by JS to align with each section heading -->
+      </aside>
+
+      <main class="content">
+        <!-- Profile -->
+        <section class="section profile" id="s-profile">
+          <h2>Profile</h2>
+          <p>
+            A highly creative and detail-oriented Graphic Designer and Computer Operator with a strong foundation in visual
+            design and a passion for digital communication. Adept at leveraging Adobe Illustrator, Photoshop, XD, After Effects,
+            and Premiere Pro to deliver visually compelling and user-friendly designs. Proficient in Microsoft Office, with solid
+            communication and organizational skills to manage projects and collaborate with teams. Possesses a keen eye for detail,
+            strong problem-solving abilities, and the capability to adapt to fast-paced environments.
+          </p>
+        </section>
+
+        <!-- Experience -->
+        <section class="section experience" id="s-experience" aria-labelledby="exp-heading">
+          <h2 id="exp-heading">Professional Experience</h2>
+
+          <div class="job">
+            <div class="title">Senior Graphic Designer</div>
+            <div class="meta">Etisalat Telecommunication, Dubai | Jan 2024 – June 2025</div>
+            <p>
+              Led creative campaigns for digital and print channels, increasing engagement and brand visibility. Designed
+              promotional assets including social media posts, email templates, banners, and in-store displays. Managed end-to-end
+              design processes and coordinated with marketing teams to ensure brand consistency.
+            </p>
+          </div>
+
+          <div class="job">
+            <div class="title">Graphic Designer</div>
+            <div class="meta">Gondal Group of Marketing, Islamabad | May 2019 – Dec 2024</div>
+            <p>
+              Created marketing collateral for real estate projects, improved property presentation materials, and worked closely with
+              sales teams to deliver customized visuals that met client specifications and deadlines.
+            </p>
+          </div>
+
+
+        <!-- Qualifications -->
+        <section class="section quals" id="s-quals" aria-labelledby="qual-heading">
+          <h2 id="qual-heading">Qualifications &amp; Certifications</h2>
+          <ul>
+            <li>Microsoft Office <span>(IT Allrounder Professional Training Institute Peshawar)</span></li>
+            <li>Communication &amp; Soft Skills <span>(Certified Course)</span></li>
+            <li>Graphic Designing <span>(Adobe Certified)</span></li>
+            <li>Freelancing <span>(Certified Course)</span></li>
+            <li>ESOL English <span>(Cambridge Assessment English)</span></li>
+            <li>MSc in Computer Science <span>(University Of Malakand)</span></li>
+          </ul>
+        </section>
+
+        <!-- Skills -->
+        <section class="section skills" id="s-skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+
+          <div class="skills-grid" role="list">
+            <div class="skill" role="listitem">
+              <div class="label">Microsoft Office</div>
+              <div class="bar" data-percent="80%"><i aria-hidden="true"></i></div>
+            </div>
+
+            <div class="skill" role="listitem">
+              <div class="label">Adobe Photoshop</div>
+              <div class="bar" data-percent="90%"><i aria-hidden="true"></i></div>
+            </div>
+
+            <div class="skill" role="listitem">
+              <div class="label">Adobe Illustrator</div>
+              <div class="bar" data-percent="85%"><i aria-hidden="true"></i></div>
+            </div>
+
+            <div class="skill" role="listitem">
+              <div class="label">Adobe XD / UI-UX</div>
+              <div class="bar" data-percent="78%"><i aria-hidden="true"></i></div>
+            </div>
+
+            <div class="skill" role="listitem">
+              <div class="label">Adobe Premiere Pro</div>
+              <div class="bar" data-percent="80%"><i aria-hidden="true"></i></div>
+            </div>
+
+            <div class="skill" role="listitem">
+              <div class="label">Adobe After Effects</div>
+              <div class="bar" data-percent="82%"><i aria-hidden="true"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Languages -->
+        <section class="section languages" id="s-langs" aria-labelledby="lang-heading">
+          <h2 id="lang-heading">Languages</h2>
+
+          <div class="langs">
+            <div class="lang">
+              <strong>English</strong>
+              <div class="level">Fluent</div>
+              <div class="bar" data-percent="85%"><i aria-hidden="true"></i></div>
+            </div>
+
+            <div class="lang">
+              <strong>Pashto</strong>
+              <div class="level">Native</div>
+              <div class="bar" data-percent="95%"><i aria-hidden="true"></i></div>
+            </div>
+
+            <div class="lang">
+              <strong>Urdu</strong>
+              <div class="level">Fluent</div>
+              <div class="bar" data-percent="82%"><i aria-hidden="true"></i></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const page = document.getElementById('page');
+      const leftcol = document.querySelector('.leftcol');
+      const timeline = document.querySelector('.timeline');
+      const sections = Array.from(document.querySelectorAll('main .section'));
+
+      // Create & append a dot for each section (no emoji)
+      sections.forEach((sec, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'timeline-dot';
+        dot.dataset.index = i;
+        leftcol.appendChild(dot);
+      });
+
+      // Position dots to align with each section's heading center
+      function positionDots(){
+        const pageRect = page.getBoundingClientRect();
+        const dots = Array.from(leftcol.querySelectorAll('.timeline-dot'));
+        sections.forEach((sec, i) => {
+          const heading = sec.querySelector('h2') || sec;
+          const headRect = heading.getBoundingClientRect();
+          // compute top relative to .leftcol (which shares the same page container)
+          const top = headRect.top - pageRect.top + (headRect.height / 2);
+          const dot = dots[i];
+          if(dot) dot.style.top = (top - 7) + 'px'; // -7 to center 14px dot
+        });
+      }
+
+      // IntersectionObserver: reveal on scroll
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            const el = entry.target;
+            el.classList.add('in-view');
+            // animate bars within this section
+            el.querySelectorAll && el.querySelectorAll('.bar').forEach(bar => {
+              const pct = bar.dataset.percent || '0%';
+              const inner = bar.querySelector('i');
+              if(inner) inner.style.width = pct;
+            });
+            // mark the corresponding dot as active
+            const idx = sections.indexOf(el);
+            const dot = leftcol.querySelector(`.timeline-dot[data-index="${idx}"]`);
+            if(dot) dot.classList.add('in-view');
+            io.unobserve(el);
+          }
+        });
+      }, {root:null, rootMargin:'0px 0px -10% 0px', threshold: 0.12});
+
+      sections.forEach(s => io.observe(s));
+
+      // Mouse-trigger: slide the area where mouse enters — once per section
+      sections.forEach((sec, i) => {
+        const handler = () => {
+          if(!sec.classList.contains('in-view')){
+            sec.classList.add('in-view');
+            // fill bars inside it
+            sec.querySelectorAll && sec.querySelectorAll('.bar').forEach(bar => {
+              const pct = bar.dataset.percent || '0%';
+              const inner = bar.querySelector('i');
+              if(inner) inner.style.width = pct;
+            });
+            // activate dot
+            const dot = leftcol.querySelector(`.timeline-dot[data-index="${i}"]`);
+            if(dot) dot.classList.add('in-view');
+          }
+        };
+        sec.addEventListener('mouseenter', handler, { once: true, passive: true });
+      });
+
+      // Fallback: if some sections already visible on load, reveal & set bars
+      window.addEventListener('load', () => {
+        positionDots();
+        sections.forEach((sec, i) => {
+          const rect = sec.getBoundingClientRect();
+          if(rect.top < window.innerHeight - 60){
+            if(!sec.classList.contains('in-view')){
+              sec.classList.add('in-view');
+              sec.querySelectorAll && sec.querySelectorAll('.bar').forEach(bar => {
+                const pct = bar.dataset.percent || '0%';
+                const inner = bar.querySelector('i');
+                if(inner) inner.style.width = pct;
+              });
+              const dot = leftcol.querySelector(`.timeline-dot[data-index="${i}"]`);
+              if(dot) dot.classList.add('in-view');
+            }
+          }
+        });
+      });
+
+      // Reposition dots on resize/scroll (keeps alignment)
+      let resizeTimer;
+      window.addEventListener('resize', ()=> {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(positionDots, 120);
+      });
+      window.addEventListener('scroll', ()=> {
+        // positioning on scroll is not expensive (just keep it light)
+        positionDots();
+      }, {passive:true});
+
+      // initial position call
+      positionDots();
+
+      // Respect reduced-motion
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // reveal all immediately
+        sections.forEach((sec, i) => {
+          sec.classList.add('in-view');
+          sec.querySelectorAll && sec.querySelectorAll('.bar').forEach(bar=>{
+            const inner = bar.querySelector('i');
+            if(inner) inner.style.width = bar.dataset.percent || '0%';
+          });
+          const dot = leftcol.querySelector(`.timeline-dot[data-index="${i}"]`);
+          if(dot) dot.classList.add('in-view');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
